@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg:            #1A1A1B;
+  --surface:       #272729;
+  --surface2:      #1E1E1F;
+  --border:        #343536;
+  --hover:         #2D2D2E;
+  --elevated:      #2A2A2B;
+  --input-bg:      #1A1A1B;
+  --text-primary:  #D7DADC;
+  --text-secondary:#818384;
+  --text-muted:    #5F6368;
+  --orange:        #FF4500;
+  --orange-hover:  #E03D00;
+  --orange-dim:    rgba(255,69,0,0.12);
+  --blue:          #0079D3;
+  --blue-hover:    #006CBD;
+  --upvote:        #FF4500;
+  --downvote:      #7193FF;
+  --sidebar-w:     270px;
+  --navbar-h:      48px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+::selection { background: var(--orange-dim); color: var(--text-primary); }
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full font-bold text-sm text-white transition-all duration-100 select-none active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+    background: var(--orange);
+  }
+  .btn-primary:hover:not(:disabled) { background: var(--orange-hover); }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full font-bold text-sm transition-all duration-100 select-none active:scale-95;
+    border: 1.5px solid var(--orange);
+    color: var(--orange);
+  }
+  .btn-outline:hover { background: var(--orange-dim); }
+
+  .btn-blue {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full font-bold text-sm text-white transition-all duration-100;
+    background: var(--blue);
+  }
+  .btn-blue:hover { background: var(--blue-hover); }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-1.5 px-2 py-1.5 rounded font-bold text-xs transition-all duration-100;
+    color: var(--text-secondary);
+  }
+  .btn-ghost:hover { background: var(--hover); color: var(--text-primary); }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full font-bold text-sm transition-all duration-100;
+    border: 1.5px solid var(--border);
+    color: var(--text-primary);
+  }
+  .btn-secondary:hover { border-color: var(--text-secondary); }
+
+  .card { border: 1px solid var(--border); background: var(--surface); border-radius: 4px; }
+  .card-hover:hover { border-color: #818384; cursor: pointer; }
+
+  .input-field {
+    @apply w-full rounded px-3 py-2 text-sm outline-none transition-colors;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+  }
+  .input-field::placeholder { color: var(--text-muted); }
+  .input-field:focus { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
+
+  .textarea-field {
+    @apply w-full rounded px-3 py-2 text-sm outline-none transition-colors resize-none;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+  }
+  .textarea-field::placeholder { color: var(--text-muted); }
+  .textarea-field:focus { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
+
+  .vote-btn-up { @apply flex items-center justify-center w-6 h-6 rounded transition-all; color: var(--text-secondary); }
+  .vote-btn-up:hover { background: var(--orange-dim); color: var(--orange); }
+  .vote-btn-up.active { color: var(--orange); }
+
+  .vote-btn-down { @apply flex items-center justify-center w-6 h-6 rounded transition-all; color: var(--text-secondary); }
+  .vote-btn-down:hover { background: rgba(113,147,255,0.12); color: var(--downvote); }
+  .vote-btn-down.active { color: var(--downvote); }
+
+  .skeleton {
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--hover) 25%, var(--elevated) 50%, var(--hover) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  .sidebar-item {
+    @apply flex items-center gap-2.5 px-2 py-2 rounded w-full text-left text-sm font-medium transition-colors;
+    color: var(--text-primary);
+  }
+  .sidebar-item:hover { background: var(--hover); }
+  .sidebar-item.active { background: var(--hover); font-weight: 700; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+@keyframes fadeIn  { from { opacity:0; transform:translateY(-4px); } to { opacity:1; transform:translateY(0); } }
+@keyframes slideIn { from { opacity:0; transform:translateX(-8px); } to { opacity:1; transform:translateX(0); } }
+@keyframes scaleIn { from { opacity:0; transform:scale(0.95); } to { opacity:1; transform:scale(1); } }
+@keyframes pulse   { 0%,100%{transform:scale(1)} 50%{transform:scale(1.2)} }
+
+.animate-fade-in  { animation: fadeIn  0.15s ease-out; }
+.animate-slide-in { animation: slideIn 0.2s ease-out; }
+.animate-scale-in { animation: scaleIn 0.15s ease-out; }
+
+/* ── Hover utilities (replaces inline onMouseEnter/Leave) ── */
+.hover-surface:hover  { background: var(--hover) !important; }
+.hover-orange:hover   { color: var(--orange) !important; }
+.hover-underline:hover{ text-decoration: underline; }
+.hover-border:hover   { border-color: #818384 !important; }
+.hover-bg-none:hover  { background: transparent; }
+
+.link-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px; border-radius: 4px;
+  font-size: 14px; font-weight: 500;
+  color: var(--text-primary);
+  transition: background 0.1s;
+  text-decoration: none; width: 100%;
+}
+.link-item:hover { background: var(--hover); }
+.link-item.active { background: var(--hover); font-weight: 700; }
+
+.sort-tab {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 10px 16px; font-size: 14px; font-weight: 700;
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+  color: var(--text-muted); transition: color 0.1s, border-color 0.1s;
+  background: none; border-top: none; border-left: none; border-right: none;
+  cursor: pointer;
+}
+.sort-tab:hover  { color: var(--text-primary); }
+.sort-tab.active { color: var(--orange); border-bottom-color: var(--orange); }
+
+.community-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 4px; border-radius: 4px;
+  color: var(--text-primary); text-decoration: none;
+  transition: background 0.1s;
+}
+.community-row:hover { background: var(--hover); }
+
+.action-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 6px; padding: 4px 8px; border-radius: 2px;
+  font-size: 12px; font-weight: 700;
+  color: var(--text-secondary); background: none; border: none;
+  cursor: pointer; transition: background 0.1s, color 0.1s;
+  text-decoration: none;
+}
+.action-btn:hover { background: var(--hover); color: var(--text-primary); }
+.action-btn.danger:hover { background: rgba(255,88,91,0.08); color: #FF585B; }
+
+.card-link {
+  display: block; border: 1px solid var(--border);
+  background: var(--surface); border-radius: 4px;
+  transition: border-color 0.1s; text-decoration: none;
+}
+.card-link:hover { border-color: #818384; }
+
+.outline-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 6px 16px; border-radius: 20px; font-weight: 700; font-size: 14px;
+  border: 1.5px solid var(--orange); color: var(--orange);
+  background: transparent; cursor: pointer; transition: background 0.1s;
+}
+.outline-btn:hover { background: var(--orange-dim); }
+
+.load-more-btn {
+  width: 100%; padding: 8px; font-size: 14px; font-weight: 700;
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--text-secondary); border-radius: 4px; cursor: pointer;
+  transition: background 0.1s;
+}
+.load-more-btn:hover { background: var(--hover); }
